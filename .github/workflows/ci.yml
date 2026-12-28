@@ -38,3 +38,7 @@ jobs:
 
       # uses lean standard action with all default input values
       - uses: leanprover/lean-action@v1
+
+      - name: Check that a downstream DLL can link both MD4Lean entry points
+        if: runner.os == 'Windows'
+        run: lake build MD4LeanTest:shared
