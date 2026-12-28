@@ -41,6 +41,9 @@ Runs a battery of parser tests, counting passed tests in `successes` and accumul
 The parameter `i` is used to allow consecutive runs to vary a bit.
 -/
 public def runTests (successes : IO.Ref Nat) (failures : IO.Ref (Array (String × Document × Option Document))) (i : Nat) : IO Unit := do
+  -- Keep a compiled call to the renderer so linking MD4LeanTest:shared checks both C exports.
+  unless renderHtml s!"Hello *{i}*" == some s!"<p>Hello <em>{i}</em></p>\n" do
+    throw <| IO.userError "Unexpected HTML rendering"
   test successes failures #[.p #[.normal s!"{i}"]] s!"{i}"
   test successes failures #[.p #[.normal "x"]] "x"
   test successes failures #[.p #[.normal "x", .softbr "\n", .normal "y"]] "x\ny"
